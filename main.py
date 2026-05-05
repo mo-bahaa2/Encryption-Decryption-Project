@@ -174,6 +174,13 @@ def main():
         cv2.imwrite(output_name, output_img)
         print(f"\n[+] تمت العملية! تم حفظ الصورة كـ: {output_name}")
         
+        # تنزيل (Download) الصورة تلقائياً لجهاز المستخدم
+        try:
+            files.download(output_name)
+            print(f"[+] جاري تنزيل الصورة: {output_name}")
+        except Exception as e:
+            print(f"ملاحظة: التنزيل التلقائي يعمل فقط داخل Google Colab: {e}")
+
         # عرض الصور داخل الـ Notebook
         plt.figure(figsize=(10, 5))
         plt.subplot(1, 2, 1)
